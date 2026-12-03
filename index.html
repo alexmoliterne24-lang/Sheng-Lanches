@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sheng Lanches</title>
+<meta name="description" content="Cardápio da Sheng Lanches: cadastre, edite e consulte os produtos da lanchonete.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23BF2A1D'/%3E%3Ctext x='32' y='47' font-size='42' text-anchor='middle' font-family='Georgia,serif' font-weight='700' fill='%23F5B91A'%3ES%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Work+Sans:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/app.js" defer></script>
+</head>
+<body>
+<div class="toldo" aria-hidden="true"></div>
+
+<header class="topo">
+  <div class="pagina topo-conteudo">
+    <div>
+      <h1>Sheng Lanches</h1>
+      <p class="sub">Cardápio da lanchonete</p>
+    </div>
+    <div class="topo-lado">
+      <p id="contagem"></p>
+      <a class="botao-claro" href="#novo" id="ir-form">Novo produto</a>
+    </div>
+  </div>
+</header>
+
+<main class="pagina grade">
+  <section class="quadro" aria-labelledby="t-cardapio">
+    <h2 id="t-cardapio">Cardápio</h2>
+    <label class="busca-rotulo" for="busca">Buscar por nome, categoria ou descrição</label>
+    <input id="busca" type="search" placeholder="Ex.: batata" autocomplete="off">
+    <div id="lista"></div>
+    <p class="nota">Os produtos ficam salvos neste navegador.</p>
+  </section>
+
+  <section class="comanda" id="novo" aria-labelledby="t-form">
+    <h2 id="t-form">Novo produto</h2>
+    <form id="form" novalidate>
+      <label for="nome">Nome</label>
+      <input id="nome" maxlength="100" autocomplete="off" placeholder="Ex.: X-Burger">
+
+      <label for="categoria">Categoria</label>
+      <select id="categoria">
+        <option value="">Escolha uma categoria</option>
+        <option>Hambúrguer</option>
+        <option>Porção</option>
+        <option>Bebida</option>
+        <option>Sobremesa</option>
+        <option>Outro</option>
+      </select>
+
+      <label for="preco">Preço em reais</label>
+      <input id="preco" inputmode="decimal" autocomplete="off" placeholder="15,00">
+
+      <label for="descricao">Descrição (opcional)</label>
+      <input id="descricao" maxlength="255" autocomplete="off" placeholder="Ingredientes ou detalhes">
+
+      <p id="erro" class="erro" role="alert"></p>
+      <div class="botoes">
+        <button class="primario" id="botao-salvar" type="submit">Cadastrar produto</button>
+        <button class="secundario" id="botao-cancelar" type="button" hidden>Cancelar edição</button>
+      </div>
+    </form>
+  </section>
+</main>
+
+<p id="aviso" class="aviso" role="status" hidden></p>
+</body>
+</html>
